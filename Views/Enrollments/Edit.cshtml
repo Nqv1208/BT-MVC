@@ -1,0 +1,43 @@
+@model WebApplication_MVC.Models.Enrollment
+
+@{
+    ViewData["Title"] = "Chỉnh Sửa Đăng Ký";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h1>@ViewData["Title"]</h1>
+
+            <form asp-action="Edit" method="post" class="mt-4">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="StudentId" />
+                <input type="hidden" asp-for="CourseId" />
+
+                <div class="alert alert-info">
+                    <p><strong>Sinh Viên:</strong> @Model.Student?.FirstName @Model.Student?.LastName</p>
+                    <p><strong>Khóa Học:</strong> @Model.Course?.Title</p>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Grade" class="form-label">Điểm</label>
+                    <input asp-for="Grade" class="form-control" placeholder="A, B, C, D, F" />
+                    <span asp-validation-for="Grade" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a asp-action="Index" class="btn btn-secondary">Quay Lại</a>
+                    <button type="submit" class="btn btn-primary">Cập Nhật</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

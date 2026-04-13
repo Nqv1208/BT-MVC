@@ -1,0 +1,63 @@
+@model WebApplication_MVC.Models.Enrollment
+
+@{
+    ViewData["Title"] = "Đăng Ký Khóa Học Mới";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h1>@ViewData["Title"]</h1>
+
+            <form asp-action="Create" method="post" class="mt-4">
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label asp-for="StudentId" class="form-label">Sinh Viên</label>
+                            <select asp-for="StudentId" class="form-control">
+                                <option value="">-- Chọn Sinh Viên --</option>
+                                @foreach (var student in ViewData["Students"] as IEnumerable<WebApplication_MVC.Models.Student>)
+                                {
+                                    <option value="@student.Id">@student.FirstName @student.LastName (@student.Email)</option>
+                                }
+                            </select>
+                            <span asp-validation-for="StudentId" class="text-danger"></span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label asp-for="CourseId" class="form-label">Khóa Học</label>
+                            <select asp-for="CourseId" class="form-control">
+                                <option value="">-- Chọn Khóa Học --</option>
+                                @foreach (var course in ViewData["Courses"] as IEnumerable<WebApplication_MVC.Models.Course>)
+                                {
+                                    <option value="@course.Id">@course.Title</option>
+                                }
+                            </select>
+                            <span asp-validation-for="CourseId" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Grade" class="form-label">Điểm</label>
+                    <input asp-for="Grade" class="form-control" placeholder="A, B, C, D, F" />
+                    <span asp-validation-for="Grade" class="text-danger"></span>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a asp-action="Index" class="btn btn-secondary">Quay Lại</a>
+                    <button type="submit" class="btn btn-primary">Đăng Ký</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,43 @@
+@model WebApplication_MVC.Models.Enrollment
+
+@{
+    ViewData["Title"] = "Chi Tiết Đăng Ký";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8">
+            <h1>Chi Tiết Đăng Ký</h1>
+
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5 class="card-title">Thông Tin Đăng Ký</h5>
+                    <dl class="row">
+                        <dt class="col-sm-3">Sinh Viên:</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Student!.FirstName) @Html.DisplayFor(model => model.Student!.LastName)</dd>
+
+                        <dt class="col-sm-3">Khóa Học:</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Course!.Title)</dd>
+
+                        <dt class="col-sm-3">Điểm:</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Grade)</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="d-grid gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-lg">
+                    <i class="bi bi-pencil"></i> Chỉnh Sửa
+                </a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger btn-lg">
+                    <i class="bi bi-trash"></i> Xóa
+                </a>
+                <a asp-action="Index" class="btn btn-secondary btn-lg">
+                    <i class="bi bi-arrow-left"></i> Quay Lại
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

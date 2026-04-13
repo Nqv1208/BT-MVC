@@ -1,0 +1,68 @@
+@model WebApplication_MVC.Models.Student
+
+@{
+    ViewData["Title"] = "Chi Tiết Sinh Viên";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8">
+            <h1>@Model.FirstName @Model.LastName</h1>
+
+            <div class="card mt-4">
+                <div class="card-body">
+                    <h5 class="card-title">Thông Tin Cá Nhân</h5>
+                    <dl class="row">
+                        <dt class="col-sm-3">Tên:</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.FirstName) @Html.DisplayFor(model => model.LastName)</dd>
+
+                        <dt class="col-sm-3">Email:</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Email)</dd>
+                    </dl>
+                </div>
+            </div>
+
+            @if (Model.Enrollments?.Any() == true)
+            {
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5>Danh Sách Khóa Học (@Model.Enrollments.Count)</h5>
+                    </div>
+                    <div class="card-body">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Khóa Học</th>
+                                    <th>Điểm</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var enrollment in Model.Enrollments)
+                                {
+                                    <tr>
+                                        <td>@enrollment.Course?.Title</td>
+                                        <td>@enrollment.Grade</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="col-md-4">
+            <div class="d-grid gap-2">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning btn-lg">
+                    <i class="bi bi-pencil"></i> Chỉnh Sửa
+                </a>
+                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger btn-lg">
+                    <i class="bi bi-trash"></i> Xóa
+                </a>
+                <a asp-action="Index" class="btn btn-secondary btn-lg">
+                    <i class="bi bi-arrow-left"></i> Quay Lại
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

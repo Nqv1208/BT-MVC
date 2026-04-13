@@ -1,0 +1,38 @@
+@model WebApplication_MVC.Models.Student
+
+@{
+    ViewData["Title"] = "Xóa Sinh Viên";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <h1>Xóa Sinh Viên</h1>
+
+            <div class="alert alert-danger mt-4">
+                <h5>Bạn có chắc chắn muốn xóa sinh viên này?</h5>
+                <p>Hành động này không thể được hoàn tác.</p>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-3">Tên:</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.FirstName) @Html.DisplayFor(model => model.LastName)</dd>
+
+                        <dt class="col-sm-3">Email:</dt>
+                        <dd class="col-sm-9">@Html.DisplayFor(model => model.Email)</dd>
+                    </dl>
+                </div>
+            </div>
+
+            <form asp-action="Delete" method="post" class="mt-4">
+                <input type="hidden" asp-for="Id" />
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+                    <button type="submit" class="btn btn-danger">Xóa Sinh Viên</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
